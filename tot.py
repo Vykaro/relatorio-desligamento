@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relatório de desligamento do PC do Victor — aprovado em 26/12/2026.
+"""Tot — o escriba da sessão do PC do Victor (irmão do Hórus) — aprovado em 26/12/2026.
 
 Coletor de usuário, só leitura, sem sudo. Amostra durante a sessão:
 temperatura CPU/GPU e RAM (pico e média), disco mais cheio e top 5
@@ -9,11 +9,11 @@ em si não é alterado.
 
 Ao receber SIGTERM (desligamento/logout), grava o relatório em
 ~/Teto/relatorios/ (pasta compartilhada) e uma cópia local em
-~/.local/state/relatorio-sessao/historico/. Se a sincronização não der
+~/.local/state/tot/historico/. Se a sincronização não der
 tempo, na próxima inicialização os relatórios pendentes são copiados
 para a pasta compartilhada de novo.
 
-Remoção: ~/relatorio-sessao-pacote/desinstalar.sh
+Remoção: ~/tot/desinstalar.sh
 """
 import json
 import os
@@ -25,15 +25,15 @@ from pathlib import Path
 
 HOME = Path.home()
 STATE_DIR = Path(os.environ.get(
-    "RELATORIO_STATE_DIR",
-    HOME / ".local" / "state" / "relatorio-sessao"))
+    "TOT_STATE_DIR",
+    HOME / ".local" / "state" / "tot"))
 SHARED_DIR = Path(os.environ.get(
-    "RELATORIO_SHARED_DIR", HOME / "Teto" / "relatorios"))
+    "TOT_SHARED_DIR", HOME / "Teto" / "relatorios"))
 VIGIA_LOG = HOME / ".local" / "state" / "vigia-pc" / "vigia.log"
 SESSION_FILE = STATE_DIR / "sessao-atual.json"
 HISTORY_DIR = STATE_DIR / "historico"
 PENDING_DIR = STATE_DIR / "pendentes"
-SUPPRESS_FILE = STATE_DIR / "sem-relatorio"
+SUPPRESS_FILE = STATE_DIR / "sem-tot"
 LOG_FILE = STATE_DIR / "relatorio.log"
 LOG_MAX_BYTES = 256 * 1024
 HISTORY_KEEP = 30
@@ -363,7 +363,7 @@ def render(data, teste=False):
             return "sem leitura"
         return f"pico {peak:.0f}°C · média {avg:.0f}°C"
 
-    titulo = "**Resumo da sessão do PC** 🖥️"
+    titulo = "**Tot — resumo da sessão do PC** 🖥️"
     if teste:
         titulo += " (teste — o PC não foi desligado)"
     cabeca = (f"{titulo}\n📅 {data_str} · ligado por "
