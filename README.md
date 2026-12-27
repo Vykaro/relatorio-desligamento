@@ -1,6 +1,6 @@
 # Tot — o escriba da sessão do PC
 
-![Ícone do Tot](tot.png)
+<img src="tot.png" alt="Ícone do Tot" width="160">
 
 O Tot é irmão do Hórus (o vigia local, repositório separado): enquanto o Hórus vigia, o Tot escreve. Coletor feito pela Teto (assistente de IA) e pelo Victor: amostra temperatura de CPU/GPU e RAM a cada 30 s e o top 5 de processos a cada 60 s; ao desligar, grava um relatório Markdown da sessão em `~/Teto/relatorios/` (com cópia local em `~/.local/state/tot/historico/`, mantendo os últimos 30). Se a sincronização não terminar antes do desligamento, os relatórios pendentes são reenviados no próximo ligamento.
 
